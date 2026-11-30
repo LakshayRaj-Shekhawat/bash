@@ -1,0 +1,7 @@
+Processing sieve
+1..5
+ok 1 test_no_primes_under_two
+ok 2 test_find_first_prime
+ok 3 test_find_primes_up_to_10
+ok 4 test_limit_is_prime
+ok 5 test_find_primes_up_to_1000
