@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "allergies",
+    "difficulty": 2,
+    "practices": [],
+    "prerequisites": [],
+    "topics": [
+      "arrays",
+      "bitwise_operations"
+    ]
+  },
+  {
+    "slug": "house",
+    "difficulty": 2,
+    "practices": [],
+    "prerequisites": [],
+    "topics": [
+      "arrays",
+      "control_flow_conditionals"
+    ]
+  },
+  {
+    "slug": "resistor-color",
+    "difficulty": 2,
+    "practices": [],
+    "prerequisites": [],
+    "topics": [
+      "arrays",
+      "control_flow_conditionals",
+      "control_flow_loops"
+    ]
+  },
+  {
+    "slug": "resistor-color-duo",
+    "difficulty": 2,
+    "practices": [],
+    "prerequisites": [],
+    "topics": [
+      "arrays",
+      "control_flow_conditionals"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+diff --git a/config.json b/config.json
+index 84af5f2..2319c48 100644
+--- a/config.json
++++ b/config.json
+@@ -233,7 +233,12 @@
+         "uuid": "93e9a833-d9d2-4d73-b559-2396b8f76446",
+         "practices": [],
+         "prerequisites": [],
+-        "difficulty": 2
++        "difficulty": 2,
++        "topics": [
++          "arrays",
++          "control_flow_conditionals",
++          "control_flow_loops"
++        ]
+       },
+       {
+         "slug": "resistor-color-duo",
