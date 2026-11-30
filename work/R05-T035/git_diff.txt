@@ -1,0 +1,55 @@
+diff --git a/exercises/practice/sieve/.meta/example.sh b/exercises/practice/sieve/.meta/example.sh
+index 864f956..5478171 100644
+--- a/exercises/practice/sieve/.meta/example.sh
++++ b/exercises/practice/sieve/.meta/example.sh
+@@ -3,29 +3,28 @@
+ # Sieve of Eratosthenes
+ # https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes
+ 
+-declare -i limit=$1
++main() {
++    local -i limit=${1:-0}
++    local -a composite=()
++    local -a primes=()
++    local -i p m
+ 
+-is_prime=()
+-for ((i = 2; i <= limit; i++)); do
+-    is_prime[i]=true
+-done
+-
+-for ((p = 2; p <= limit; p++)); do
+-    # If this p is prime ...
+-    if ${is_prime[$p]}; then
+-
+-        # ... then mark all multiples as not prime
+-        for (( m = 2 * p; m <= limit; m += p )); do
+-            is_prime[m]=false
+-        done
++    if (( limit >= 2 )); then
++        primes+=( 2 )
+     fi
+-done
+ 
+-primes=()
+-for ((p = 2; p <= limit; p++)); do
+-    if "${is_prime[p]}"; then
+-        primes+=( "$p" )
+-    fi
+-done
++    for (( p = 3; p <= limit; p += 2 )); do
++        if (( ! composite[p] )); then
++            primes+=( "${p}" )
++            if (( p * p <= limit )); then
++                for (( m = p * p; m <= limit; m += 2 * p )); do
++                    composite[m]=1
++                done
++            fi
++        fi
++    done
++
++    echo "${primes[*]}"
++}
+ 
+-echo "${primes[*]}"
++main "$@"
