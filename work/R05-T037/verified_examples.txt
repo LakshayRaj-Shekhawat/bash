@@ -1,0 +1,9 @@
+--- Example 1: Stripping hyphens ---
+3598215088
+--- Example 2: Exact length and anchored regex ---
+length=11
+rejected
+--- Example 3: Slicing the 'X' check digit ---
+last=X check=10
+--- Example 4: Extracting characters by index ---
+3 5 9 8 
