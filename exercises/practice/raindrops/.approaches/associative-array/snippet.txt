@@ -1,0 +1,7 @@
+num=$1
+declare -A sounds=([3]=Pling [5]=Plang [7]=Plong)
+result=""
+for factor in 3 5 7; do
+    (( num % factor == 0 )) && result+="${sounds[${factor}]}"
+done
+echo "${result:-${num}}"

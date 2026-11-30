@@ -1,0 +1,27 @@
+{
+  "introduction": {
+    "authors": [
+      "LakshayRaj-Shekhawat"
+    ]
+  },
+  "approaches": [
+    {
+      "uuid": "1f1ac262-183c-40fd-9d6a-18110fc78015",
+      "slug": "string-concatenation",
+      "title": "String concatenation",
+      "blurb": "Append each matching raindrop sound to a result string.",
+      "authors": [
+        "LakshayRaj-Shekhawat"
+      ]
+    },
+    {
+      "uuid": "a8c1e477-495d-4465-9cde-e6ba94c9e956",
+      "slug": "associative-array",
+      "title": "Associative array lookup",
+      "blurb": "Map factors to raindrop sounds in an associative array and loop over ordered keys.",
+      "authors": [
+        "LakshayRaj-Shekhawat"
+      ]
+    }
+  ]
+}
