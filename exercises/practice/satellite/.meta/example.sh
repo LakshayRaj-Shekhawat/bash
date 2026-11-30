@@ -16,7 +16,7 @@ buildTree() {
 
     local root=${preorder[0]}
     local idx
-    idx=$( indexOf "$root" "${inorder[@]}" )
+    idx=$( indexOf "${root}" "${inorder[@]}" )
     (( idx == -1 )) && die "should not happen"
 
     local -a left_inorder=(  "${inorder[@]:0:${idx}}" )
@@ -27,29 +27,34 @@ buildTree() {
 
     # Avoid hardcoding the recursive function name
     local func=${FUNCNAME[0]}
+    local left_json right_json
+    left_json=$( "${func}" "${left_preorder[*]}" "${left_inorder[*]}" ) || exit 1
+    right_json=$( "${func}" "${right_preorder[*]}" "${right_inorder[*]}" ) || exit 1
 
     printf '{"v": "%s", "l": %s, "r": %s}' \
-        "$root" \
-        "$( "$func" "${left_preorder[*]}" "${left_inorder[*]}" )" \
-        "$( "$func" "${right_preorder[*]}" "${right_inorder[*]}" )"
+        "${root}" \
+        "${left_json}" \
+        "${right_json}"
 }
 
 validate() {
-    local -n _preorder=$1  _inorder=$2
+    local -n _preorder=$1
+    local -n _inorder=$2
 
     if (( ${#_preorder[@]} != ${#_inorder[@]} )); then
         die "Traversals must have the same length"
     fi
 
     local -A seen
-    local elem
+    local elem idx
 
     for elem in "${_preorder[@]}"; do
-        if [[ ${seen["$elem"]} ]]; then
+        if [[ -n ${seen["${elem}"]:-} ]]; then
             die "Traversals must contain unique items"
         fi
-        seen["$elem"]=1
-        if (( $(indexOf "$elem" "${_inorder[@]}") == -1 )); then
+        seen["${elem}"]=1
+        idx=$( indexOf "${elem}" "${_inorder[@]}" )
+        if (( idx == -1 )); then
             die "Traversals must have the same elements"
         fi
     done
@@ -61,8 +66,8 @@ indexOf() {
     local i
 
     for (( i=0; i < ${#haystack[@]}; i++ )); do
-        if [[ $needle == "${haystack[i]}" ]]; then
-            echo "$i"
+        if [[ "${needle}" == "${haystack[i]}" ]]; then
+            echo "${i}"
             return
         fi
     done
