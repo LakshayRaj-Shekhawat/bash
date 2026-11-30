@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 
+# Rebuild a binary tree JSON object recursively from preorder and inorder traversals.
 buildTree() {
+    local IFS=' '
     local -a preorder inorder
 
-    # read the space-separated items into an array
-    IFS=' ' read -ra preorder <<< "${1:-}"
-    IFS=' ' read -ra inorder  <<< "${2:-}"
+    # Read the space-separated items into arrays.
+    read -ra preorder <<< "${1:-}"
+    read -ra inorder  <<< "${2:-}"
 
     validate preorder inorder
 
@@ -37,6 +39,7 @@ buildTree() {
         "${right_json}"
 }
 
+# Validate that preorder and inorder arrays have identical length and unique matching items.
 validate() {
     local -n _preorder=$1
     local -n _inorder=$2
@@ -60,6 +63,7 @@ validate() {
     done
 }
 
+# Print the 0-based index of needle in the remaining arguments, or -1 if absent.
 indexOf() {
     local needle=$1
     local -a haystack=( "${@:2}" )
@@ -75,6 +79,14 @@ indexOf() {
     echo "-1"   # not found
 }
 
-die() { echo "$*" >&2; exit 1; }
+# Print an error message to stderr and exit with failure.
+die() {
+    echo "$*" >&2
+    exit 1
+}
 
-buildTree "$@"
+main() {
+    buildTree "$@"
+}
+
+main "$@"
