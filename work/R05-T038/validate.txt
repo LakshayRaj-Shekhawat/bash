@@ -1,0 +1,6 @@
+Processing resistor-color
+1..4
+ok 1 test_color_codes_black
+ok 2 test_color_codes_white
+ok 3 test_color_codes_orange
+ok 4 test_colors
