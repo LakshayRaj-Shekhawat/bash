@@ -2,10 +2,10 @@
 
 buildTree() {
     local -a preorder inorder
-    
+
     # read the space-separated items into an array
-    read -ra preorder <<< "$1"
-    read -ra inorder  <<< "$2"
+    IFS=' ' read -ra preorder <<< "${1:-}"
+    IFS=' ' read -ra inorder  <<< "${2:-}"
 
     validate preorder inorder
 
@@ -19,19 +19,19 @@ buildTree() {
     idx=$( indexOf "$root" "${inorder[@]}" )
     (( idx == -1 )) && die "should not happen"
 
-    local leftInorder=(  "${inorder[@]: 0 : $idx}" )
-    local rightInorder=( "${inorder[@]: $idx+1}" )
+    local -a left_inorder=(  "${inorder[@]:0:${idx}}" )
+    local -a right_inorder=( "${inorder[@]:${idx}+1}" )
 
-    local leftPreorder=(  "${preorder[@]: 1 : $idx}" )
-    local rightPreorder=( "${preorder[@]: $idx+1}" )
+    local -a left_preorder=(  "${preorder[@]:1:${idx}}" )
+    local -a right_preorder=( "${preorder[@]:${idx}+1}" )
 
-    # I hate hardcoding the name of a recursive function
+    # Avoid hardcoding the recursive function name
     local func=${FUNCNAME[0]}
 
     printf '{"v": "%s", "l": %s, "r": %s}' \
         "$root" \
-        "$( "$func" "${leftPreorder[*]}" "${leftInorder[*]}" )" \
-        "$( "$func" "${rightPreorder[*]}" "${rightInorder[*]}" )"
+        "$( "$func" "${left_preorder[*]}" "${left_inorder[*]}" )" \
+        "$( "$func" "${right_preorder[*]}" "${right_inorder[*]}" )"
 }
 
 validate() {
@@ -42,6 +42,7 @@ validate() {
     fi
 
     local -A seen
+    local elem
 
     for elem in "${_preorder[@]}"; do
         if [[ ${seen["$elem"]} ]]; then
@@ -56,7 +57,7 @@ validate() {
 
 indexOf() {
     local needle=$1
-    local haystack=( "${@:2}" )
+    local -a haystack=( "${@:2}" )
     local i
 
     for (( i=0; i < ${#haystack[@]}; i++ )); do
